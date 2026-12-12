@@ -73,8 +73,8 @@ Antes de começar, você precisará ter instalado em sua máquina:
 
 ### 1. Clonando o repositório
 ```bash
-git clone https://github.com/SEU_USUARIO/PlanilhaGastos.git
-cd PlanilhaGastos
+git clone https://github.com/arthurlfarjanes/mefinance.git
+cd mefinance
 ```
 
 ### 2. Configurando o Backend
