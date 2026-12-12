@@ -8,6 +8,7 @@ import { Magnetic } from "./primitives";
 const LINKS = [
   { id: "funciona", label: "Como funciona" },
   { id: "recursos", label: "Recursos" },
+  { id: "teco", label: "Teco" },
   { id: "produto", label: "Produto" },
   { id: "faq", label: "FAQ" },
 ];

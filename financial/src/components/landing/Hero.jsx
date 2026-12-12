@@ -4,8 +4,24 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, CheckCircle2, ChevronDown, TrendingUp } from "lucide-react";
 import { AuthContext } from "../../App";
 import { CountUp, EASE_OUT, Magnetic, SplitHeading } from "./primitives";
+import { TecoPhoto } from "./Teco";
 
 const TRUST = ["100% gratuito", "Sem cartão de crédito", "Entre com Google"];
+
+/** Balão do Teco no palco do hero (decorativo; o texto principal fica na coluna de texto). */
+function TecoChip() {
+  return (
+    <div className="lp-glass-strong rounded-2xl p-3.5 w-[236px] flex items-start gap-3">
+      <TecoPhoto size={40} className="ring-2 ring-emerald-500/40 dark:ring-lime-spark/40 shrink-0" eager />
+      <div className="text-left">
+        <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-lime-spark">Teco</p>
+        <p className="mt-0.5 text-xs leading-snug text-slate-700 dark:text-slate-200">
+          Seu maior gasto foi <strong>Moradia</strong>. Quer ver um plano para economizar?
+        </p>
+      </div>
+    </div>
+  );
+}
 
 function SaldoChip() {
   return (
@@ -107,18 +123,17 @@ export function Hero() {
           style={{ y: textY, opacity: textOpacity }}
           className="lg:col-span-7 text-center lg:text-left"
         >
-          <motion.div
+          <motion.a
+            href="#teco"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: EASE_OUT }}
-            className="lp-glass inline-flex items-center gap-2.5 rounded-full pl-3 pr-4 py-1.5 mb-7 text-xs font-semibold tracking-wide text-slate-700 dark:text-slate-200"
+            className="lp-glass inline-flex items-center gap-2.5 rounded-full pl-1.5 pr-4 py-1.5 mb-7 text-xs font-semibold tracking-wide text-slate-700 dark:text-slate-200 hover:bg-white/80 dark:hover:bg-white/10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-lime-spark"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="lp-pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-500 dark:bg-lime-spark" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600 dark:bg-lime-spark" />
-            </span>
-            Nova versão 2.0 · controle financeiro sem complicação
-          </motion.div>
+            <TecoPhoto size={26} eager className="ring-1 ring-emerald-500/40 dark:ring-lime-spark/40" />
+            Conheça o Teco, seu assistente financeiro
+            <ArrowRight size={13} aria-hidden="true" />
+          </motion.a>
 
           <SplitHeading
             as="h1"
@@ -141,8 +156,8 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.7, ease: EASE_OUT }}
             className="mt-6 text-lg md:text-xl text-slate-600 dark:text-graphite-300 max-w-xl mx-auto lg:mx-0 leading-relaxed"
           >
-            Registre receitas e despesas, preveja gastos fixos e acompanhe tudo em gráficos que se
-            atualizam sozinhos. Sem conectar seu banco.
+            Registre receitas e despesas, acompanhe orçamentos, cartões, dívidas e patrimônio, e conte com o Teco
+            para explicar seus números. Sem conectar seu banco.
           </motion.p>
 
           <motion.div
@@ -221,6 +236,18 @@ export function Hero() {
             >
               <div className="lp-float-fast">
                 <CategoriaChip />
+              </div>
+            </motion.div>
+
+            <motion.div
+              style={{ y: yA }}
+              className="absolute right-0 lg:-right-4 top-[2%] hidden sm:block"
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.9, delay: 0.8, ease: EASE_OUT }}
+            >
+              <div className="lp-float-slow">
+                <TecoChip />
               </div>
             </motion.div>
           </div>

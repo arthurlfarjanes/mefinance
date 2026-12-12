@@ -4,6 +4,7 @@ import { Navbar, ScrollProgressBar } from "./landing/Navbar";
 import { Hero } from "./landing/Hero";
 import { Marquee, Steps } from "./landing/Steps";
 import { Features } from "./landing/Features";
+import { TecoSection } from "./landing/Teco";
 import { Showcase, Stats } from "./landing/Showcase";
 import { Faq, FinalCta, LandingFooter } from "./landing/Closing";
 import "./landing/landing.css";
@@ -65,6 +66,7 @@ function LandingPage() {
             <Marquee />
             <Steps />
             <Features />
+            <TecoSection />
             <Showcase />
             <Stats />
             <Faq />

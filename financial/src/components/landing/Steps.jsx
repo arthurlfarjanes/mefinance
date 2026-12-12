@@ -7,13 +7,15 @@ import { sceneStore } from "./sceneStore";
 /* ---------- Faixa de palavras-chave (velocidade reage ao scroll) ---------- */
 
 const MARQUEE_ITEMS = [
+  "Teco, assistente financeiro",
+  "Orçamentos por categoria",
+  "Cartões e faturas",
+  "Dívidas e amortização",
+  "Patrimônio e objetivos",
+  "Projeções e cenários",
+  "Relatórios em PDF e CSV",
   "Gastos fixos",
-  "Compras parceladas",
-  "Categorias com cores",
-  "Dashboards interativos",
-  "Filtros em tempo real",
   "Login com Google",
-  "Receitas e despesas",
   "100% web",
 ];
 
@@ -74,7 +76,7 @@ const STEPS = [
   {
     n: "03",
     title: "Analise e melhore",
-    text: "Veja a mágica acontecer: os gráficos mostram, sem esforço, para onde o seu dinheiro está indo.",
+    text: "Veja nos gráficos para onde o dinheiro está indo, receba diagnósticos e pergunte ao Teco o que não ficou claro.",
     mini: (
       <div className="flex items-center gap-3">
         <span className="w-9 h-9 rounded-full bg-emerald-600/10 dark:bg-lime-spark/15 flex items-center justify-center text-emerald-700 dark:text-lime-spark">

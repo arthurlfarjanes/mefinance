@@ -35,6 +35,7 @@ export function SplitHeading({
   delay = 0,
   stagger = 0.07,
   inView = false,
+  id,
 }) {
   const reduce = useReducedMotion();
   const MotionTag = motion[Tag];
@@ -54,7 +55,7 @@ export function SplitHeading({
   let wordIndex = 0;
 
   return (
-    <MotionTag className={className} {...(reduce ? {} : trigger)}>
+    <MotionTag id={id} className={className} {...(reduce ? {} : trigger)}>
       {words.map((w, idx) => {
         if (w.br) return <br key={`br-${idx}`} className="hidden md:block" />;
         const i = wordIndex++;

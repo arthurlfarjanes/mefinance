@@ -9,20 +9,32 @@ import { EASE_OUT, Magnetic, ScrubIn, SplitHeading, handleSpotlight } from "./pr
 
 const FAQS = [
   {
+    q: "O que é o Teco?",
+    a: "O Teco é a coruja assistente do MeFinance. Ele responde perguntas sobre as suas finanças, explica indicadores de cada tela e conduz tours guiados. As respostas partem dos cálculos do próprio sistema sobre a sua conta, e o Teco mostra quais fontes consultou.",
+  },
+  {
+    q: "O Teco é gratuito? Tem limite de uso?",
+    a: "O Teco usa provedores de IA gratuitos, sem plano pago e sem cobrança por excedente. Existe um limite diário individual de consultas (20 por padrão), que pode crescer em até 10 consultas ao concluir trilhas da Teco Academy. Esse limite aparece no próprio assistente e, se a cota gratuita de um provedor acabar no dia, o Teco avisa. A ajuda contextual e os tours guiados não consomem consultas.",
+  },
+  {
+    q: "O Teco vê ou altera os meus dados?",
+    a: "O Teco consulta apenas resumos calculados da sua conta, em modo somente leitura, e não altera lançamentos nem saldos. Os detalhes das transações não são compartilhados com ele por padrão. Nas configurações você pode ativar ou desativar o histórico de conversas e apagá-lo quando quiser.",
+  },
+  {
     q: "O MeFinance conecta com o meu banco?",
     a: "Não. Por questões de segurança máxima, optamos por não pedir conexões bancárias. Você insere manualmente o que deseja rastrear, garantindo que nenhum sistema automatizado olhe sua conta bancária real.",
   },
   {
     q: "É gratuito mesmo?",
-    a: "Sim! O uso individual da plataforma para registrar despesas e receitas e visualizar dashboards é completamente gratuito.",
+    a: "Sim! O uso individual da plataforma, incluindo transações, orçamentos, cartões, dívidas, patrimônio, projeções, relatórios e o assistente Teco dentro dos limites gratuitos, não tem custo.",
   },
   {
     q: "Meus dados estão seguros?",
-    a: "Absolutamente. Utilizamos criptografia e regras estritas de banco de dados para garantir que apenas a sua conta tenha acesso aos seus registros (proteção contra IDOR). Além disso, não guardamos seus dados de cartão de crédito.",
+    a: "Utilizamos criptografia de senhas e regras estritas de banco de dados para que apenas a sua conta tenha acesso aos seus registros. Ao trocar a senha, as sessões anteriores são encerradas. Além disso, não guardamos números de cartão de crédito.",
   },
   {
     q: "Posso usar pelo celular?",
-    a: "O MeFinance é um web app altamente responsivo. Funciona perfeitamente em telas pequenas de forma nativa e rápida através do navegador do seu celular.",
+    a: "O MeFinance é um web app responsivo. Funciona em telas pequenas diretamente pelo navegador do seu celular, sem instalar nada.",
   },
 ];
 
@@ -119,7 +131,7 @@ export function FinalCta() {
               words={[{ t: "Pronto" }, { t: "para" }, { br: true }, { t: "organizar" }, { t: "seu" }, { t: "dinheiro?", accent: true }]}
             />
             <p className="mt-6 text-lg text-slate-600 dark:text-graphite-300 max-w-xl leading-relaxed">
-              Leva menos de 1 minuto para criar sua conta e começar a enxergar para onde cada real está indo.
+              Crie sua conta em poucos instantes e comece a enxergar para onde cada real está indo, com o Teco ao seu lado.
             </p>
             <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-5">
               <Magnetic>
@@ -158,6 +170,7 @@ export function LandingFooter() {
         </div>
         <nav className="flex items-center gap-6 text-sm text-slate-500 dark:text-graphite-300">
           <a href="#funciona" className="hover:text-slate-900 dark:hover:text-white transition-colors">Como funciona</a>
+          <a href="#teco" className="hover:text-slate-900 dark:hover:text-white transition-colors">Teco</a>
           <a href="#faq" className="hover:text-slate-900 dark:hover:text-white transition-colors">FAQ</a>
           <a href="/politica-de-privacidade.pdf" target="_blank" rel="noreferrer" className="hover:text-slate-900 dark:hover:text-white transition-colors">
             Política de privacidade

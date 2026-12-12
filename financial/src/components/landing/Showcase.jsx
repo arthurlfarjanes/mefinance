@@ -1,13 +1,14 @@
 import { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
-import { ArrowDownRight, ArrowUpRight, BarChart3, CalendarClock, LayoutDashboard, ListOrdered, Target } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, BarChart3, Bot, CalendarClock, LayoutDashboard, ListOrdered, Target } from "lucide-react";
 import { CountUp, ScrubIn, SplitHeading } from "./primitives";
 
 const NAV = [
   { Icon: LayoutDashboard, label: "Dashboard", active: true },
   { Icon: ListOrdered, label: "Transações" },
-  { Icon: CalendarClock, label: "Gastos fixos" },
-  { Icon: BarChart3, label: "Comparativo" },
+  { Icon: CalendarClock, label: "Transações Fixas" },
+  { Icon: BarChart3, label: "Projeções" },
+  { Icon: Bot, label: "Teco · Assistente" },
 ];
 
 const ROWS = [
@@ -61,6 +62,9 @@ export function Showcase() {
           className="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white"
           words={[{ t: "Seu" }, { t: "mês" }, { t: "inteiro" }, { br: true }, { t: "de" }, { t: "relance.", accent: true }]}
         />
+        <p className="mt-5 text-sm text-slate-500 dark:text-graphite-300">
+          Visual ilustrativo com dados fictícios. Nenhuma informação real de usuários é exibida.
+        </p>
       </div>
 
       <div ref={ref} style={{ perspective: 1600 }}>
@@ -178,7 +182,7 @@ export function Showcase() {
               </span>
               <div>
                 <p className="text-sm font-bold text-slate-900 dark:text-white">Meta do mês</p>
-                <p className="text-xs text-slate-500 dark:text-graphite-300">Você economizou 18% a mais</p>
+                <p className="text-xs text-slate-500 dark:text-graphite-300">Exemplo de objetivo em andamento</p>
               </div>
             </div>
           </motion.div>
@@ -191,7 +195,7 @@ export function Showcase() {
 /* ---------- Faixa de números (fatos reais do produto) ---------- */
 
 const STATS = [
-  { to: 1, prefix: "< ", suffix: " min", label: "para criar sua conta" },
+  { to: 15, label: "tours guiados com o Teco" },
   { to: 0, from: 50, prefix: "R$ ", label: "para usar o MeFinance" },
   { to: 0, from: 12, label: "conexões com o seu banco" },
   { to: 100, suffix: "%", label: "web, em qualquer tela" },
